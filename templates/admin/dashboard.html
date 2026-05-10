@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color: var(--unam-azul);">Panel de Administración - Feria SS</h2>
+    <span class="badge bg-danger">Modo Administrador</span>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center p-3" style="border-left: 5px solid var(--unam-oro) !important;">
+            <h6 class="text-muted">Total de Solicitudes</h6>
+            <h2 class="fw-bold" style="color: var(--unam-azul);">{{ applications|length }}</h2>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm p-3">
+            <p class="mb-0 small"><i class="bi bi-info-circle"></i> <b>Estado del Sistema:</b> Todos los datos sensibles están siendo procesados con el módulo de descifrado RSA en tiempo real.</p>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead style="background-color: var(--unam-azul); color: white;">
+                    <tr>
+                        <th>Cuenta</th>
+                        <th>Nombre</th>
+                        <th>Opción Solicitada</th>
+                        <th>Payload Cifrado (Hex)</th>
+                        <th>Datos Revelados (RSA Decrypt)</th>
+                        <th>Fecha</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in applications %}
+                    <tr>
+                        <td class="fw-bold">{{ item.username }}</td>
+                        <td>{{ item.full_name }}</td>
+                        <td>{{ item.option_title }}</td>
+                        <td>
+                            <code class="text-muted small">{{ item.encrypted_raw }}</code>
+                        </td>
+                        <td>
+                            <span class="badge bg-success">
+                                <i class="bi bi-unlock-fill"></i> {{ item.decrypted_info }}
+                            </span>
+                        </td>
+                        <td class="small">{{ item.timestamp.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td class="text-center">
+                            <form action="{{ url_for('delete_application', app_id=item.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar registro" onclick="return confirm('¿Estás seguro de eliminar permanentemente esta solicitud?')">
+                                    <i class="bi bi-trash3-fill"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if not applications %}
+<div class="text-center py-5">
+    <p class="text-muted">Aún no hay solicitudes registradas.</p>
+</div>
+{% endif %}
+{% endblock %}

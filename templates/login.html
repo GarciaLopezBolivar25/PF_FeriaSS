@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card shadow border-0">
+            <div class="card-body p-5 text-center">
+                <h2 class="mb-4" style="color: var(--unam-azul);">Acceso</h2>
+                <form method="POST">
+                    <div class="mb-3 text-start">
+                        <label class="form-label">Número de Cuenta</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="mb-4 text-start">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-unam w-100">Entrar</button>
+                </form>
+                <p class="mt-4 small">¿No tienes cuenta? <a href="{{ url_for('register') }}">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

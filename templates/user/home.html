@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color: var(--unam-azul);">Opciones de Servicio Social</h2>
+    <span class="badge bg-secondary">Sesión: {{ current_user.username }}</span>
+</div>
+
+<div class="row">
+    {% if options %}
+        {% for option in options %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                
+                <img src="{{ url_for('static', filename='images/ss_options/' + option.image_file) }}" 
+                     class="card-img-top object-fit-cover" 
+                     alt="Imagen descriptiva de {{ option.title }}" 
+                     style="height: 180px;">
+
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" style="color: var(--unam-azul);">{{ option.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ option.dependency }}</h6>
+                    <p class="card-text text-muted small">Disponible para registro de alumnos FI.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    {% if option.id in applied_ids %}
+                        <button class="btn btn-secondary w-100" disabled>
+                            <i class="bi bi-check-circle-fill"></i> Ya postulado
+                        </button>
+                    {% else %}
+                        <a href="{{ url_for('solicitud', option_id=option.id) }}" class="btn btn-unam w-100">
+                            Postularme
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted">No hay vacantes publicadas en este momento.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

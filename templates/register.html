@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow border-0">
+            <div class="card-header bg-white text-center py-4">
+                <h3 style="color: var(--unam-azul);">Registro de Alumno FI</h3>
+                <p class="text-muted small">Generación automática de identidad criptográfica RSA-2048</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label font-weight-bold">Número de Cuenta</label>
+                            <input type="text" name="username" class="form-control" maxlength="9" placeholder="9 dígitos" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre Completo</label>
+                            <input type="text" name="full_name" class="form-control" placeholder="Nombre(s) y Apellidos" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Carrera de la Facultad de Ingeniería</label>
+                        <select name="career" class="form-select" required>
+                            <option value="" selected disabled>Selecciona tu carrera...</option>
+                            <option value="Ingeniería Aeroespacial">Ingeniería Aeroespacial</option>
+                            <option value="Ingeniería Ambiental">Ingeniería Ambiental</option>
+                            <option value="Ingeniería Civil">Ingeniería Civil</option>
+                            <option value="Ingeniería de Minas y Metalurgia">Ingeniería de Minas y Metalurgia</option>
+                            <option value="Ingeniería Eléctrica Electrónica">Ingeniería Eléctrica Electrónica</option>
+                            <option value="Ingeniería en Computación">Ingeniería en Computación</option>
+                            <option value="Ingeniería en Sistemas Biomédicos">Ingeniería en Sistemas Biomédicos</option>
+                            <option value="Ingeniería en Telecomunicaciones">Ingeniería en Telecomunicaciones</option>
+                            <option value="Ingeniería Geofísica">Ingeniería Geofísica</option>
+                            <option value="Ingeniería Geológica">Ingeniería Geológica</option>
+                            <option value="Ingeniería Geomática">Ingeniería Geomática</option>
+                            <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+                            <option value="Ingeniería Mecánica">Ingeniería Mecánica</option>
+                            <option value="Ingeniería Mecatrónica">Ingeniería Mecatrónica</option>
+                            <option value="Ingeniería Petrolera">Ingeniería Petrolera</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Rol de Acceso</label>
+                            <select name="role" class="form-select">
+                                <option value="user">Alumno (Postulante)</option>
+                                <option value="admin">Administrador (Gestión)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-unam w-100 py-2 shadow-sm">
+                            <b>Finalizar Registro y Cifrar Perfil</b>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
